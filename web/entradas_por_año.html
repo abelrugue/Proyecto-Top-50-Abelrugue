@@ -34,17 +34,36 @@
                     <input type="number" class="form-control" id="año-entradas-input" name="año" placeholder="Año" required>
                 </div>
             </div>
+            <!--
             <div class="row">
                 <div class="col-md text-center">
                     <button type="submit" id="btn-buscar-año-entradas" class="btn btn-primary">Buscar</button>
                 </div>
             </div>
+            -->
         </form>
+
+        <div class="row text-center botones-menu-resumen">
+            <div class="col text-center">
+                <button type="button" id="btn-buscar-año-entradas" class="btn btn-primary">Entradas por puesto</button>
+            </div>
+            <div class="col text-center">
+                <button type="button" id="btn-todas-las-canciones-del-año" class="btn btn-primary">Canciones que han entrado este año</button>
+            </div>
+            <div class="col text-center">
+                <button type="button" id="btn-top-n1-año" class="btn btn-primary">Artistas con más N1</button>
+            </div>
+            <div class="col text-center">
+                <button type="button" id="btn-top-entradas-año" class="btn btn-primary">Artistas con más canciones</button>
+            </div>
+        </div>
+        
         <br>
 
 
+        <div id="resumen-año"></div>
         
-
+<!--
         <div class="table-responsive">
         <table class="table tabla-canciones-años">
             <tbody id="body-entradas-año"></tbody>
@@ -73,6 +92,10 @@
             <tbody id="body-canciones-año"></tbody>
         </table>
         </div>
+        -->
+
+        <br>
+        <br>
     </div>
     
     <script>
