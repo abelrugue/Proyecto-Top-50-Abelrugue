@@ -2,7 +2,7 @@
 import { parseHTML } from "/js/utils/parseHTML.js";
 import { puestoRenderer } from "/js/renderers/puesto.js";
 const galleryRenderer = {
-    asCardGallery: function (data, hitos, rdps, salidas) {
+    asCardGallery: function (data, hitos, rdps, salidas, rdps_ant) {
         let galleryContainer = parseHTML('<div class="photo-gallery row p - 2 bg - light"> </div>');
         for (let puesto of data) {
             galleryContainer.appendChild(puestoRenderer.asCard(puesto, hitos, rdps));
@@ -14,7 +14,7 @@ const galleryRenderer = {
             <hr>
         </div>`));
         for (let salida of salidas) {
-            galleryContainer.appendChild(puestoRenderer.asCardSalida(salida));
+            galleryContainer.appendChild(puestoRenderer.asCardSalida(salida, rdps_ant));
         }
         return galleryContainer;
     }

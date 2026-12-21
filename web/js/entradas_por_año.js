@@ -1,5 +1,6 @@
 "use strict";
 
+import { cancionRenderer } from "./renderers/render_entradas.js";
 import { supabase } from "./supabase.js";
 import { messageRenderer } from './renderers/messages.js';
 async function main() {
@@ -16,6 +17,7 @@ async function main() {
         document.getElementById("año-entradas-input").value = año;
 
         await cargarLista(año);
+        await asCardGallery(año);
 
 
 
@@ -35,6 +37,8 @@ function buscar() {
     lista.replaceChildren();
 
     cargarLista(año);
+
+    asCardGallery(año);
 
 
 }
@@ -80,7 +84,7 @@ function asCard(cancion) {
         num1 = `rgb(255, 227, 67)`;
     } else if (cancion.numeros_1 == 2) {
         num1 = `rgb(255, 162, 63)`;
-    } else if (cancion.numeros_1 == 3) {
+    } else if (cancion.numeros_1 >= 3) {
         num1 = `rgb(255, 60, 60)`;
     }else{
         num1 = `rgb(255, 255, 255)`;
@@ -92,6 +96,23 @@ function asCard(cancion) {
 
     return html;
 
+}
+
+async function asCardGallery(año) {
+    let bodyDiv = document.getElementById("body-canciones-año");
+
+    let { data, error } = await supabase
+        .from("vista_canciones")
+        .select("*")
+        .gte("fecha_debut", `${año}-01-01`)
+        .lt("fecha_debut", `${Number(año) + 1}-01-01`)
+        .order("fecha_debut", { ascending: true });
+    let html = '';
+    for (let cancion of data) {
+        html += cancionRenderer.asCard(cancion, "entradas");
+    }
+    
+    bodyDiv.innerHTML = html;
 }
 
 document.addEventListener("DOMContentLoaded", main);

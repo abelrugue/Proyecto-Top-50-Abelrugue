@@ -71,11 +71,17 @@ async function cargarLista(fecha) {
             fecha_consulta: fecha
         });
 
+
+    let { data: rdps_ant, error: error5 } = await supabase
+        .rpc("vista_record_permanencia", {
+            fecha_consulta: new Date(new Date(fecha).getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
+        });
+
     if (error) throw error;
     if (error2) throw error2;
     if (error3) throw error3;
 
-    console.log(error4);
+
 
     if (error4) {
         console.error(error4);
@@ -84,7 +90,7 @@ async function cargarLista(fecha) {
 
     const lista = document.getElementById("div-lista-antigua");
     lista.replaceChildren();
-    lista.appendChild(galleryRenderer.asCardGallery(data, hitos, rdps, salidas));
+    lista.appendChild(galleryRenderer.asCardGallery(data, hitos, rdps, salidas, rdps_ant));
     document.getElementById("title-lista-antigua").innerHTML = `Lista Top 50 de Abelrugue del <span class="fecha-titulo">${fecha}</span>`;
     
 }

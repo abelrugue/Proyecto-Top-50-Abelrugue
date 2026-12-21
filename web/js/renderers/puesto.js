@@ -1,5 +1,8 @@
 "use strict";
 import { parseHTML } from "/js/utils/parseHTML.js";
+
+
+
 const puestoRenderer = {
     asCard: function (puesto, hitos, rdps) {
         let fa = null;
@@ -168,13 +171,26 @@ ${puesto.youtube_url}`);
 
         return card;
     },
-    asCardSalida: function (salida) {
-
+    asCardSalida: function (salida, rdps_ant) {
+    
 
         let repeticion = "";
         if (salida.numeros_1 > 1){
             repeticion = `x${salida.numeros_1}`
         }
+
+        
+        let array_ant = [];
+        for (let rdp of rdps_ant || []) {
+            array_ant.push(rdp.posicion);
+        }
+        console.log(array_ant)
+
+        let hito_rdp_ant_mensaje = "";
+        if (array_ant.includes(salida.posicion_anterior)) {
+            hito_rdp_ant_mensaje = "ANTIGUO RDP - ";
+        }
+        
 
         let html = `
         <div class="card mb-2 p-1" style="border: 2px solid; border-color: rgb(220, 53, 69);">
@@ -235,7 +251,7 @@ ${puesto.youtube_url}`);
 
         boton.addEventListener("click", async () => {
             try {
-                await navigator.clipboard.writeText(`❌ ${salida.posicion_anterior}.‎ ${salida.titulo.toUpperCase()} (${salida.artistas})
+                await navigator.clipboard.writeText(`❌ ${salida.posicion_anterior}.‎ ${hito_rdp_ant_mensaje}${salida.titulo.toUpperCase()} (${salida.artistas})
 
 Max. ${salida.peak}${repeticion}, Sem. ${salida.sem}
 
