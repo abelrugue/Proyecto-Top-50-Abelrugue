@@ -57,8 +57,10 @@ async function asCardGallery(peak) {
         .eq("peak", peak)
         .order("fecha_peak");
     let html = '';
+    let i = 1;
     for (let cancion of data) {
-        html += cancionRenderer.asCard(cancion, "entradas");
+        html += cancionRenderer.asCard(cancion, "entradas", i);
+        i++;
     }
     document.getElementById("title-peak-x").innerHTML = `Buscar por peak: #${peak}`;
     bodyDiv.innerHTML = html;

@@ -95,8 +95,8 @@ async function cargarLista(año) {
         html_btnes += html_btn_mes;
 
         lista_meses_textos[i]+=`*${meses[i]}*
-        
-        `;
+
+`;
         for (let cancion of lista_meses[i]){
             let fecha = cancion.fecha;
             let fechaFinal = `${fecha[8]}${fecha[9]}/${fecha[5]}${fecha[6]}`;
@@ -106,7 +106,7 @@ async function cargarLista(año) {
                 emoji_num+=emojis[n];
             }
             lista_meses_textos[i]+=`${emoji_num} ${fechaFinal} ${cancion.artistas} - ${cancion.titulo}
-            `;
+`;
         }
     }
 

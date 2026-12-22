@@ -109,8 +109,10 @@ async function asCardGallery(artista) {
         .eq("nombre", artista.trim())
         .order("fecha_debut");
     let html = '';
+    let i = 1;
     for (let cancion of data) {
-        html += cancionRenderer.asCard(cancion, "entradas");
+        html += cancionRenderer.asCard(cancion, "entradas", i);
+        i++;
     }
     document.getElementById("title-entradas-de-x").innerHTML = `Entradas de ${artista}`;
     bodyDiv.innerHTML = html;
@@ -125,8 +127,10 @@ async function asCardGallery_n1(artista) {
         .eq("nombre", artista.trim())
         .order("fecha_peak");
     let html = '';
+    let i = 1;
     for (let cancion of data) {
-        html += cancionRenderer.asCard(cancion, "n1");
+        html += cancionRenderer.asCard(cancion, "n1", i);
+        i++;
     }
     document.getElementById("title-n1-de-x").innerHTML = `Números 1 de ${artista}`;
     bodyDiv.innerHTML = html;

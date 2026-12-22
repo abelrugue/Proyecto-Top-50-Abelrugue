@@ -54,7 +54,8 @@ async function cargarLista(año) {
     let { data, error } = await supabase
         .rpc("vista_lista_fin_de_año", {
             anio: año
-        });
+        })
+        .limit(50);
 
 
     if (error) throw error;
