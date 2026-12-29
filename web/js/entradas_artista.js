@@ -34,7 +34,7 @@ async function main() {
                     asCardGallery_n1();
                 }
             });
-        }*/
+        }
 
         let form = document.getElementById("entradas-form");
         if (form) {
@@ -66,7 +66,28 @@ async function main() {
             document.getElementById("name-input-n1").value = artista;
 
             await asCardGallery_n1(artista);
+
+            
         }
+            */
+
+        let btn_buscar_entradas_artista = document.getElementById("btn-buscar-entradas-artista");
+        if (btn_buscar_entradas_artista) {
+            btn_buscar_entradas_artista.addEventListener("click", asCardGallery);
+        }
+
+        let btn_buscar_n1_artista = document.getElementById("btn-buscar-n1-artista");
+        if (btn_buscar_n1_artista) {
+            btn_buscar_n1_artista.addEventListener("click", asCardGallery_n1);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+
+        const artista = params.get("name") ?? "";
+
+        document.getElementById("name-artista-input").value = artista;
+
+        await asCardGallery_n1(artista);
 
     } catch (err) {
         messageRenderer.showErrorMessage(err);
@@ -77,17 +98,17 @@ async function main() {
 }
 
 function buscar() {
-    const artista = document.getElementById("name-input").value;
+    const artista = document.getElementById("name-artista-input").value;
     if (!artista) return;
 
     history.pushState({}, "", `?name=${artista}`);
 
-    const lista = document.getElementById("body");
+    const lista = document.getElementById("body-entradas-n1-artista");
     lista.replaceChildren();
 
-    asCardGallery(artista);
+    return artista;
 }
-
+/*
 function buscarn1() {
     const artista = document.getElementById("name-input-n1").value;
     if (!artista) return;
@@ -98,41 +119,93 @@ function buscarn1() {
     lista.replaceChildren();
 
     asCardGallery_n1(artista);
-}
+}*/
 
-async function asCardGallery(artista) {
-    let bodyDiv = document.getElementById("body");
+async function asCardGallery() {
+    const artista = buscar();
+    if (!artista) return;
+
+    document.getElementById("title-entradas-n1-de-x").innerHTML = `Entradas de ${artista}`;
+
+    let bodyDiv = document.getElementById("body-entradas-n1-artista");
 
     let { data, error } = await supabase
         .from("vista_artista_canciones")
         .select("*")
         .eq("nombre", artista.trim())
         .order("fecha_debut");
-    let html = '';
+
+    let html = `<div class="tabla-scroll">
+        <table class="table tabla-grande">
+            <thead>
+                <tr>
+                    <th scope="col" style="width:35px;"></th>
+                    <th scope="col"></th>
+                    <th scope="col" style="width:180px;">Canción</th>
+                    <th scope="col">Artistas</th>
+                    <th scope="col" style="width:75px;">Max</th>
+                    <th scope="col" style="width:75px;">Sem</th>
+                    <th scope="col" style="width:75px;">Punt</th>
+                    <th scope="col" style="width:65px;">Top 5</th>
+                    <th scope="col" style="width:75px;">Top 10</th>
+                    <th scope="col" style="width:110px;">Fecha debut</th>
+                    <th scope="col" style="width:110px;">Fecha peak</th>
+                </tr>
+            </thead>
+            <tbody id="body-entradas-artista">`;
     let i = 1;
     for (let cancion of data) {
         html += cancionRenderer.asCard(cancion, "entradas", i);
         i++;
     }
-    document.getElementById("title-entradas-de-x").innerHTML = `Entradas de ${artista}`;
+    html += `</tbody>
+        </table>
+        </div>`;
+    
     bodyDiv.innerHTML = html;
 }
 
-async function asCardGallery_n1(artista) {
-    let bodyDiv = document.getElementById("body-n1");
+async function asCardGallery_n1() {
+    const artista = buscar();
+    if (!artista) return;
+
+    document.getElementById("title-entradas-n1-de-x").innerHTML = `Números 1 de ${artista}`;
+
+    let bodyDiv = document.getElementById("body-entradas-n1-artista");
 
     let { data, error } = await supabase
         .from("vista_artista_canciones_num_1")
         .select("*")
         .eq("nombre", artista.trim())
         .order("fecha_peak");
-    let html = '';
+
+    let html = `<div class="tabla-scroll">
+        <table class="table tabla-grande">
+            <thead>
+                <tr>
+                    <th scope="col" style="width:35px;"></th>
+                    <th scope="col"></th>
+                    <th scope="col" style="width:180px;">Canción</th>
+                    <th scope="col">Artistas</th>
+                    <th scope="col" style="width:75px;">Max</th>
+                    <th scope="col" style="width:75px;">Sem</th>
+                    <th scope="col" style="width:75px;">Punt</th>
+                    <th scope="col" style="width:65px;">Top 5</th>
+                    <th scope="col" style="width:75px;">Top 10</th>
+                    <th scope="col" style="width:110px;">Fecha debut</th>
+                    <th scope="col" style="width:110px;">Fecha peak</th>
+                </tr>
+            </thead>
+            <tbody id="body-n1-artista">`;
     let i = 1;
     for (let cancion of data) {
         html += cancionRenderer.asCard(cancion, "n1", i);
         i++;
     }
-    document.getElementById("title-n1-de-x").innerHTML = `Números 1 de ${artista}`;
+    html += `</tbody>
+        </table>
+        </div>`;
+    
     bodyDiv.innerHTML = html;
 }
 

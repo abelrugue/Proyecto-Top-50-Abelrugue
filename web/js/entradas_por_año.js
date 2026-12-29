@@ -250,7 +250,7 @@ async function topArtistasN1año() {
                         Copiar
                     </button>
                     </div>
-    </div> <br><br>`;
+    </div> <br>`;
 
 
     
@@ -414,7 +414,7 @@ async function peak345() {
                         Copiar
                     </button>
                     </div>
-    </div> <br><br>`;
+    </div> <br>`;
 
     bodyDiv.innerHTML = html_total;
 

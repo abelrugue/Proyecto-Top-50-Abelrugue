@@ -25,7 +25,7 @@
     <div id="page-header"></div>
     <div class="container">
         <div id="errors"></div>
-        <h3 class="text-center" id="title-entradas-de-x">Entradas de</h3>
+        <h3 class="text-center" id="title-entradas-n1-de-x">Buscar entradas y números 1 por artista</h3>
         <hr>
 
 
@@ -34,20 +34,36 @@
         <form id="entradas-form">
             <div class="row">
                 <div class="col-md mb-3">
-                    <label for="name-input">Nombre del artista</label>
-                    <input type="text" class="form-control" id="name-input" name="name" placeholder="Nombre del artista" required>
+                    <label for="name-artista-input">Nombre del artista</label>
+                    <input type="text" class="form-control" id="name-artista-input" name="name" placeholder="Nombre del artista" required>
                 </div>
             </div>
+            <!--
             <div class="row">
                 <div class="col-md text-center">
                     <button type="summit" id="btn" class="btn btn-primary">Buscar</button>
                 </div>
             </div>
+            -->
         </form>
+
+        <div class="row text-center botones-menu">
+            <div class="col text-center">
+                <button type="button" id="btn-buscar-entradas-artista" class="btn btn-primary">Entradas</button>
+            </div>
+            <div class="col text-center">
+                <button type="button" id="btn-buscar-n1-artista" class="btn btn-primary">Números 1</button>
+            </div>
+        </div>
+
+        <br>
+
+
+        <div id="body-entradas-n1-artista"></div>
 
 
         
-
+<!--
         <div class="tabla-scroll">
         <table class="table tabla-grande">
             <thead>
@@ -68,6 +84,11 @@
             <tbody id="body"></tbody>
         </table>
         </div>
+
+        -->
+        <br>
+        <br>
+
     </div>
     
     <script>

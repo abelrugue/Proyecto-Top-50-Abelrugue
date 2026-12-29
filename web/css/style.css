@@ -451,17 +451,40 @@ img.photo-user-avatar {
     }
 }
 
+/* PC */
+.botones-menu-resumen {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.botones-menu-resumen > .col {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.botones-menu-resumen .btn {
+    width: 100%;
+    min-height: 48px;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    padding: 6px 8px;
+}
+
+/* Móvil */
 @media (max-width: 767px) {
     .botones-menu-resumen {
+        flex-wrap: wrap;
         gap: 6px;
         margin-left: 2px !important;
         margin-right: 2px !important;
     }
 
     .botones-menu-resumen > .col {
-        padding: 0;
         flex: 1 1 40%;
         min-width: 0;
+        padding: 0;
     }
 
     .botones-menu-resumen .btn {
@@ -475,4 +498,6 @@ img.photo-user-avatar {
         line-height: 1.2;
     }
 }
+
+
 
