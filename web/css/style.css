@@ -499,5 +499,25 @@ img.photo-user-avatar {
     }
 }
 
+@media (max-width: 767px) and (orientation: landscape) {
+    .botones-menu-resumen {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    .botones-menu-resumen > .col {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .botones-menu-resumen .btn {
+        height: 100%;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-size: 0.7rem;
+        padding: 5px 2px;
+    }
+}
+
 
 
